@@ -136,7 +136,9 @@ class InsDashboardController: UIViewController, UITableViewDelegate, UITableView
 		super.viewWillAppear(animated)
 		InsTmpDataManager.sharedInstance().clearData()
         initLayaout()
-        tableview.scrollToRow(at: IndexPath(row: seletedIndex, section: 0), at: .middle, animated: false)
+        if seletedIndex < listData.count {
+            tableview.scrollToRow(at: IndexPath(row: seletedIndex, section: 0), at: .middle, animated: false)
+        }
 	}
 	
 	func initData() {
