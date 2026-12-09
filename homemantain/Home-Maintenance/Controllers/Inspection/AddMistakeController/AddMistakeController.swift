@@ -442,8 +442,10 @@ class AddMistakeController: UIViewController, UIPickerViewDelegate, UIPickerView
         for (index, image) in defectPhotos.enumerated() {
             let button = UIButton(type: .custom)
             button.tag = index
-            button.setBackgroundImage(image, for: .normal)
-            button.imageView?.contentMode = .scaleAspectFill
+            button.setImage(image, for: .normal)
+            button.imageView?.contentMode = .scaleAspectFit
+            button.contentHorizontalAlignment = .fill
+            button.contentVerticalAlignment = .fill
             button.clipsToBounds = true
             button.layer.borderWidth = 1
             button.layer.borderColor = UIColor.lightGray.cgColor
