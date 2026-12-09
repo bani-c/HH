@@ -59,7 +59,7 @@ class CommonPhraseBar: UIView {
         scrollView.showsHorizontalScrollIndicator = false
         scrollView.addSubview(phraseStack)
 
-        let row = UIStackView(arrangedSubviews: [scrollView, makeButton(title: "管理詞彙", filled: true, action: #selector(managePressed))])
+        let row = UIStackView(arrangedSubviews: [scrollView, makeButton(title: "常用詞", filled: true, action: #selector(managePressed))])
         if showsDone {
             row.addArrangedSubview(makeButton(title: "完成", filled: true, action: #selector(donePressed)))
         }
@@ -109,7 +109,7 @@ class CommonPhraseBar: UIView {
         let phrases = CommonPhrases.all
         if phrases.isEmpty {
             let hint = UILabel()
-            hint.text = "尚無常用詞彙，請按「管理詞彙」新增"
+            hint.text = "尚無常用詞，請按「常用詞」新增"
             hint.textColor = .gray
             phraseStack.addArrangedSubview(hint)
         }
@@ -153,7 +153,7 @@ class CommonPhraseListController: UITableViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "常用詞彙"
+        title = "常用詞"
         navigationItem.leftBarButtonItem = UIBarButtonItem(title: "完成", style: .done, target: self, action: #selector(donePressed))
         navigationItem.rightBarButtonItem = UIBarButtonItem(title: "新增", style: .plain, target: self, action: #selector(addPressed))
     }
@@ -163,7 +163,7 @@ class CommonPhraseListController: UITableViewController {
     }
 
     override func tableView(_ tableView: UITableView, titleForFooterInSection section: Int) -> String? {
-        return "按右上角「新增」加入詞彙；點一下詞彙可修改；向左滑可刪除。"
+        return "按右上角「新增」加入常用詞；點一下可修改；向左滑可刪除。"
     }
 
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -175,7 +175,7 @@ class CommonPhraseListController: UITableViewController {
 
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
-        showEditor(title: "修改詞彙", text: phrases[indexPath.row]) { phrase in
+        showEditor(title: "修改常用詞", text: phrases[indexPath.row]) { phrase in
             self.phrases[indexPath.row] = phrase
         }
     }
@@ -206,7 +206,7 @@ class CommonPhraseListController: UITableViewController {
     }
 
     @objc private func addPressed() {
-        showEditor(title: "新增詞彙", text: "") { phrase in
+        showEditor(title: "新增常用詞", text: "") { phrase in
             self.phrases.append(phrase)
         }
     }
