@@ -421,8 +421,7 @@ class InsTmpDataManager {
 			let dbUpload = try Connection(fileURLUpload.absoluteString)
 			let db = try Connection(fileURL.absoluteString)
 			
-            try db.transaction {
-                try dbUpload.transaction {
+            try writeTogether(db, dbUpload) {
 			let InspCheckFlowDetail = Table("InspCheckFlowDetail")
 			let COP_NO = Expression<String?>("COP_NO")
 			let PROJM_NO = Expression<String?>("PROJM_NO")
@@ -769,13 +768,29 @@ class InsTmpDataManager {
           
             
 			
-                }
             }
 		} catch let error as NSError {
 			print("Ooops! Something went wrong: \(error)")
 		}
 	}
     
+    // 不可改回巢狀的 Connection.transaction：它的 block 在該連線的佇列上執行，
+    // 在另一個連線的 block 裡再呼叫它會 dispatch_sync 死結而閃退。
+    private func writeTogether(_ db: Connection, _ dbUpload: Connection, _ block: () throws -> Void) throws {
+        do {
+            try db.execute("BEGIN EXCLUSIVE")
+            try dbUpload.execute("BEGIN EXCLUSIVE")
+            try block()
+            // 待上傳的資料庫先提交：若第二次提交失敗，資料仍會上傳，不會只存在本機。
+            try dbUpload.execute("COMMIT")
+            try db.execute("COMMIT")
+        } catch {
+            try? dbUpload.execute("ROLLBACK")
+            try? db.execute("ROLLBACK")
+            throw error
+        }
+    }
+
     func clearUploadDBIndex() {
         do {
             let fileManager = FileManager.default
