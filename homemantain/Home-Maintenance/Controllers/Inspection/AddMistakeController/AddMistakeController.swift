@@ -81,6 +81,7 @@ class AddMistakeController: UIViewController, UIPickerViewDelegate, UIPickerView
 		self.tvComment.layer.borderColor = UIColor.gray.cgColor
 		self.tvComment.layer.borderWidth = 1
 		setupPhotoThumbnails()
+		CommonPhraseBar.attach(to: tvComment, in: self)
 		
 		tfArea.text = areaData[areaIndex].name
 		placeData = placeDataAll[areaIndex] as! [InsPlaceItem]

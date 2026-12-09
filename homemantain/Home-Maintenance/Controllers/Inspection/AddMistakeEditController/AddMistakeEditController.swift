@@ -94,6 +94,9 @@ class AddMistakeEditController: UIViewController, CameraControllerDelegate, UIPi
 		self.tvComment.layer.borderColor = UIColor.gray.cgColor
 		self.tvComment.layer.borderWidth = 1
         setupPhotoThumbnails()
+        if type < 2 {
+            CommonPhraseBar.attach(to: tvComment, in: self)
+        }
         
         if targetInsItem.amount != "" && targetInsItem.amount != "0" {
             vwAmount.isHidden = false

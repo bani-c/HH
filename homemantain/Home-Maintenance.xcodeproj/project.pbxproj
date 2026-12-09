@@ -12,6 +12,7 @@
 		310B7FAE20B4791B00E7D602 /* InsDetectListRecordController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 310B7FAC20B4791B00E7D602 /* InsDetectListRecordController.swift */; };
 		310B7FAF20B4791B00E7D602 /* InsDetectListRecordController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 310B7FAD20B4791B00E7D602 /* InsDetectListRecordController.xib */; };
 		3116CDC71FE9619900225F88 /* AddMistakeController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3116CDC51FE9619800225F88 /* AddMistakeController.swift */; };
+		C0FFEE012F00000100000001 /* CommonPhraseBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FFEE012F00000100000002 /* CommonPhraseBar.swift */; };
 		3116CDC81FE9619900225F88 /* AddMistakeController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 3116CDC61FE9619800225F88 /* AddMistakeController.xib */; };
 		3116CDD11FEA511300225F88 /* InsDetectListConfirmController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3116CDCF1FEA511200225F88 /* InsDetectListConfirmController.swift */; };
 		3116CDD21FEA511300225F88 /* InsDetectListConfirmController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 3116CDD01FEA511200225F88 /* InsDetectListConfirmController.xib */; };
@@ -141,6 +142,7 @@
 		310B7FAC20B4791B00E7D602 /* InsDetectListRecordController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InsDetectListRecordController.swift; sourceTree = "<group>"; };
 		310B7FAD20B4791B00E7D602 /* InsDetectListRecordController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = InsDetectListRecordController.xib; sourceTree = "<group>"; };
 		3116CDC51FE9619800225F88 /* AddMistakeController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AddMistakeController.swift; sourceTree = "<group>"; };
+		C0FFEE012F00000100000002 /* CommonPhraseBar.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CommonPhraseBar.swift; sourceTree = "<group>"; };
 		3116CDC61FE9619800225F88 /* AddMistakeController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = AddMistakeController.xib; sourceTree = "<group>"; };
 		3116CDCF1FEA511200225F88 /* InsDetectListConfirmController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InsDetectListConfirmController.swift; sourceTree = "<group>"; };
 		3116CDD01FEA511200225F88 /* InsDetectListConfirmController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = InsDetectListConfirmController.xib; sourceTree = "<group>"; };
@@ -320,6 +322,7 @@
 			isa = PBXGroup;
 			children = (
 				3116CDC51FE9619800225F88 /* AddMistakeController.swift */,
+				C0FFEE012F00000100000002 /* CommonPhraseBar.swift */,
 				3116CDC61FE9619800225F88 /* AddMistakeController.xib */,
 			);
 			path = AddMistakeController;
@@ -1196,6 +1199,7 @@
 				3142865C20AF3ED900736724 /* InsItem.swift in Sources */,
 				31FACB021FC68C6F009BFB65 /* InsDetectList1Controller.swift in Sources */,
 				3116CDC71FE9619900225F88 /* AddMistakeController.swift in Sources */,
+				C0FFEE012F00000100000001 /* CommonPhraseBar.swift in Sources */,
 				31FACB071FC6A56F009BFB65 /* InsDetectListSummaryController.swift in Sources */,
 				31E0E73C1F9095BA00B783A1 /* MISController.swift in Sources */,
 				31B21AE81F9086E900CD3DAF /* FunctionSelectController.swift in Sources */,
