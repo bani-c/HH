@@ -1107,7 +1107,10 @@ class InsDetectList1Controller: UIViewController, UITableViewDelegate, UITableVi
         alertController.addAction(UIAlertAction(title: "取消", style: .cancel, handler: nil))
         alertController.addAction(UIAlertAction(title: "確定", style: .default) { _ in
             self.saveLocalData()
-            InsTmpDataManager.sharedInstance().saveData()
+            guard InsTmpDataManager.sharedInstance().saveData() else {
+                self.showSaveFailedAlert()
+                return
+            }
             InsTmpDataManager.sharedInstance().clearData()
 
             for viewController in self.navigationController?.viewControllers ?? [] {

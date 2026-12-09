@@ -56,7 +56,7 @@ class InsTmpDataManager {
 		sign2UrlStr = ""
 	}
     
-    func saveFixData() {
+    func saveFixData() -> Bool {
         do {
             UserDefaults.standard.set("Y", forKey: "NeedUpdate")
             var NeedUpdateArr:[String] = []
@@ -385,13 +385,15 @@ class InsTmpDataManager {
             }
             
             
+            return true
         } catch let error as NSError {
             print("Ooops! Something went wrong: \(error)")
+            return false
         }
     }
     
 	
-	func saveData() {
+	func saveData() -> Bool {
 		do {
             
             UserDefaults.standard.set("Y", forKey: "NeedUpdate")
@@ -769,8 +771,10 @@ class InsTmpDataManager {
             
 			
             }
+			return true
 		} catch let error as NSError {
 			print("Ooops! Something went wrong: \(error)")
+			return false
 		}
 	}
     
@@ -1568,4 +1572,12 @@ class InsTmpDataManager {
         
     }
     
+}
+
+extension UIViewController {
+    func showSaveFailedAlert() {
+        let alert = UIAlertController(title: "儲存失敗", message: "資料沒有儲存成功，填寫的內容仍保留，請再按一次儲存。", preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "確定", style: .default, handler: nil))
+        present(alert, animated: true, completion: nil)
+    }
 }

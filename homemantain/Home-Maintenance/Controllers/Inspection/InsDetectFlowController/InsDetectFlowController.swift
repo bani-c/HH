@@ -380,7 +380,10 @@ class InsDetectFlowController: UIViewController {
         alertController.addAction(UIAlertAction(title: "取消", style: .cancel, handler: nil))
         alertController.addAction(UIAlertAction(title: "確定", style: .default) { _ in
             InsDetectList1Controller.prepareDataForSavingIfNeeded()
-            InsTmpDataManager.sharedInstance().saveData()
+            guard InsTmpDataManager.sharedInstance().saveData() else {
+                self.showSaveFailedAlert()
+                return
+            }
             InsTmpDataManager.sharedInstance().clearData()
 
             for viewController in self.navigationController?.viewControllers ?? [] {
