@@ -81,6 +81,7 @@ class AddMistakeController: UIViewController, UIPickerViewDelegate, UIPickerView
 		self.tvComment.layer.borderColor = UIColor.gray.cgColor
 		self.tvComment.layer.borderWidth = 1
 		setupPhotoThumbnails()
+		CommonPhraseBar.attach(to: tvComment, in: self)
 		
 		tfArea.text = areaData[areaIndex].name
 		placeData = placeDataAll[areaIndex] as! [InsPlaceItem]
@@ -442,8 +443,10 @@ class AddMistakeController: UIViewController, UIPickerViewDelegate, UIPickerView
         for (index, image) in defectPhotos.enumerated() {
             let button = UIButton(type: .custom)
             button.tag = index
-            button.setBackgroundImage(image, for: .normal)
-            button.imageView?.contentMode = .scaleAspectFill
+            button.setImage(image, for: .normal)
+            button.imageView?.contentMode = .scaleAspectFit
+            button.contentHorizontalAlignment = .fill
+            button.contentVerticalAlignment = .fill
             button.clipsToBounds = true
             button.layer.borderWidth = 1
             button.layer.borderColor = UIColor.lightGray.cgColor

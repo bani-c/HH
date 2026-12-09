@@ -94,6 +94,9 @@ class AddMistakeEditController: UIViewController, CameraControllerDelegate, UIPi
 		self.tvComment.layer.borderColor = UIColor.gray.cgColor
 		self.tvComment.layer.borderWidth = 1
         setupPhotoThumbnails()
+        if type < 2 {
+            CommonPhraseBar.attach(to: tvComment, in: self)
+        }
         
         if targetInsItem.amount != "" && targetInsItem.amount != "0" {
             vwAmount.isHidden = false
@@ -199,7 +202,6 @@ class AddMistakeEditController: UIViewController, CameraControllerDelegate, UIPi
             if let image = defectPhotos.first {
                 ivPhoto.image = image
             }
-            renderPhotoThumbnails()
         } catch {
             
         }
@@ -381,6 +383,7 @@ class AddMistakeEditController: UIViewController, CameraControllerDelegate, UIPi
             photoStackView.trailingAnchor.constraint(equalTo: btnCamera.trailingAnchor),
             photoStackHeightConstraint!
         ])
+        renderPhotoThumbnails()
     }
 
     private func renderPhotoThumbnails() {
@@ -388,8 +391,10 @@ class AddMistakeEditController: UIViewController, CameraControllerDelegate, UIPi
         for (index, image) in defectPhotos.enumerated() {
             let button = UIButton(type: .custom)
             button.tag = index
-            button.setBackgroundImage(image, for: .normal)
-            button.imageView?.contentMode = .scaleAspectFill
+            button.setImage(image, for: .normal)
+            button.imageView?.contentMode = .scaleAspectFit
+            button.contentHorizontalAlignment = .fill
+            button.contentVerticalAlignment = .fill
             button.clipsToBounds = true
             button.layer.borderWidth = 1
             button.layer.borderColor = UIColor.lightGray.cgColor
