@@ -765,7 +765,11 @@ class InsDetectListConfirmFinalController: UIViewController, UITableViewDelegate
 		hud.textLabel.text = "儲存中..."
 		hud.show(in: self.view)
 		
-		InsTmpDataManager.sharedInstance().saveData()
+		guard InsTmpDataManager.sharedInstance().saveData() else {
+			hud.dismiss()
+			self.showSaveFailedAlert()
+			return
+		}
 		
 		hud.dismiss()
 		
@@ -947,7 +951,11 @@ class InsDetectListConfirmFinalController: UIViewController, UITableViewDelegate
             hud.textLabel.text = "儲存中..."
             hud.show(in: self.view)
             
-            InsTmpDataManager.sharedInstance().saveData()
+            guard InsTmpDataManager.sharedInstance().saveData() else {
+                hud.dismiss()
+                self.showSaveFailedAlert()
+                return
+            }
             
             hud.dismiss()
             

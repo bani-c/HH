@@ -733,7 +733,10 @@ class ChecklistController: UIViewController, UITableViewDelegate, UITableViewDat
         let alert = UIAlertController(title: "提醒", message: NSLocalizedString("save_send_result", comment: ""), preferredStyle: UIAlertControllerStyle.alert)
         alert.addAction(UIAlertAction(title: "取消", style: UIAlertActionStyle.destructive, handler:nil))
         alert.addAction(UIAlertAction(title: "確定", style: UIAlertActionStyle.default, handler: { action in
-          self.saveData()
+            guard self.saveData() else {
+                self.showSaveFailedAlert()
+                return
+            }
             self.navigationController?.popViewController(animated: true)
         }))
         self.present(alert, animated: true, completion: nil)
@@ -741,8 +744,8 @@ class ChecklistController: UIViewController, UITableViewDelegate, UITableViewDat
     
     
     
-    func saveData() {
-        InsTmpDataManager.sharedInstance().saveFixData()
+    func saveData() -> Bool {
+        let saved = InsTmpDataManager.sharedInstance().saveFixData()
         
         
         
@@ -873,6 +876,7 @@ class ChecklistController: UIViewController, UITableViewDelegate, UITableViewDat
         }
  */
 
+        return saved
     }
     
     @objc func btnFilePressed(sender: CustomButton) {
